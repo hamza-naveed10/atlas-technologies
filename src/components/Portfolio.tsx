@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ExternalLink, Zap, Users, TrendingUp } from 'lucide-react';
+import React from 'react';
+import { ExternalLink, TrendingUp } from 'lucide-react';
 
 interface PortfolioProject {
   id: string;
@@ -57,8 +57,6 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ];
 
 export const Portfolio: React.FC = () => {
-  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
-
   return (
     <div className="portfolio-wrap">
       <div style={{ marginBottom: '60px' }}>
@@ -78,8 +76,6 @@ export const Portfolio: React.FC = () => {
           <div
             key={project.id}
             className="portfolio-card"
-            onMouseEnter={() => setHoveredProject(project.id)}
-            onMouseLeave={() => setHoveredProject(null)}
           >
             <div className="portfolio-card-image">
               <img src={project.image} alt={project.name} />
