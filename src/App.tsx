@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Configurator } from './components/Configurator';
-import { Calculator } from './components/Calculator';
+import { Portfolio } from './components/Portfolio';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ReactLenis } from 'lenis/react';
@@ -23,61 +23,61 @@ const PRODUCTS: ProductData[] = [
   {
     id: 'webgl-3d',
     num: '01',
-    category: 'Interactive 3D',
-    title: 'Immersive WebGL & Three.js Experiences',
-    brand: 'NEBULA',
-    description: 'We construct responsive 3D web landscapes that users can manipulate and explore, turning static product pitches into memorable spatial narratives.',
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80',
+    category: 'Frontend Development',
+    title: 'Modern Web Applications & User Interfaces',
+    brand: 'TECH-FIRST',
+    description: 'We build scalable React and Next.js applications with responsive interfaces, seamless user experiences, and cutting-edge frontend architecture.',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
     specs: [
-      { label: 'Frame Performance', value: '60FPS Continuous' },
-      { label: 'Rendering Pipeline', value: 'WebGL / Custom Shaders' },
-      { label: 'Core Libraries', value: 'Three.js / React Three Fiber' },
-      { label: 'Asset Compression', value: 'Draco GLTF / Meshopt' }
+      { label: 'Tech Stack', value: 'React / Next.js / TypeScript' },
+      { label: 'Performance', value: 'Lighthouse 95+' },
+      { label: 'Framework', value: 'Tailwind CSS / Material UI' },
+      { label: 'Speed Target', value: '< 2s Load Time' }
     ]
   },
   {
     id: 'kinetic-motion',
     num: '02',
-    category: 'Kinetic Motion',
-    title: 'Cinematic Scroll-Driven Engineering',
-    brand: 'PULSAR',
-    description: 'Fluid scroll timelines, custom magnetic hovers, and kinetic UI transitions built to capture attention and direct user flow with mathematical precision.',
-    image: 'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1200&q=80',
+    category: 'Backend & APIs',
+    title: 'Enterprise-Grade Backend Architecture',
+    brand: 'ENTERPRISE',
+    description: 'Robust API development, microservices, database optimization, and cloud infrastructure designed for enterprise scalability and security.',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
     specs: [
-      { label: 'Animation Engine', value: 'GSAP / ScrollTrigger' },
-      { label: 'Physics Inertia', value: 'Lenis Smooth Scroll' },
-      { label: 'Execution Layer', value: 'GPU-Accelerated CSS' },
-      { label: 'Logic Latency', value: '< 8ms Frame Updates' }
+      { label: 'Stack', value: 'Node.js / Python / Java' },
+      { label: 'Databases', value: 'PostgreSQL / MongoDB / Redis' },
+      { label: 'Infrastructure', value: 'AWS / Google Cloud / Azure' },
+      { label: 'Security', value: 'Enterprise-Grade' }
     ]
   },
   {
     id: 'headless-next',
     num: '03',
-    category: 'Enterprise Speed',
-    title: 'Blazing Fast Headless Architectures',
-    brand: 'QUASAR',
-    description: 'Enterprise-grade web applications powered by React and Next.js, featuring server-side rendering, edge-caching distribution, and atomic API security.',
-    image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=1200&q=80',
+    category: 'Cloud & DevOps',
+    title: 'Cloud Infrastructure & DevOps Solutions',
+    brand: 'CLOUDTECH',
+    description: 'Containerized deployments, CI/CD pipelines, infrastructure automation, and managed cloud solutions for reliable system performance.',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
     specs: [
-      { label: 'SSG Page Speed', value: '< 0.3s TTFB Edge Load' },
-      { label: 'Host Network', value: 'Cloudflare / Vercel Edge' },
-      { label: 'Core Tech Stack', value: 'Next.js / React / TypeScript' },
-      { label: 'SEO Audit Index', value: '100/100 Lighthouse Ready' }
+      { label: 'Container Tech', value: 'Docker / Kubernetes' },
+      { label: 'CI/CD', value: 'GitHub Actions / Jenkins' },
+      { label: 'Infrastructure', value: 'Terraform / CloudFormation' },
+      { label: 'Monitoring', value: 'DataDog / New Relic' }
     ]
   },
   {
     id: 'brand-strategy',
     num: '04',
-    category: 'Core Identity',
-    title: 'Premium Design & Architectural Systems',
-    brand: 'ECLIPSE',
-    description: 'High-contrast layouts, custom micro-interactions, responsive typography, and cohesive brand blueprints tailored to position your brand as a market leader.',
-    image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?auto=format&fit=crop&w=1200&q=80',
+    category: 'Mobile Development',
+    title: 'Native & Cross-Platform Mobile Apps',
+    brand: 'MOBILETECH',
+    description: 'iOS and Android development, React Native solutions, and progressive web apps built for performance, security, and user engagement.',
+    image: 'https://images.unsplash.com/photo-1505228395891-9a51e7e86e81?auto=format&fit=crop&w=1200&q=80',
     specs: [
-      { label: 'Vector Layouts', value: 'Stardust 4K SVG Spec' },
-      { label: 'Font Framework', value: 'Outfit / Space Grotesk' },
-      { label: 'Figma Token Kit', value: 'Fully Componentized UI' },
-      { label: 'User Funneling', value: 'Interactive Conversion Target' }
+      { label: 'Platforms', value: 'iOS / Android / Web' },
+      { label: 'Frameworks', value: 'React Native / Flutter' },
+      { label: 'Performance', value: 'Optimized 60FPS' },
+      { label: 'User Focus', value: 'Conversion Optimized' }
     ]
   }
 ];
@@ -254,33 +254,33 @@ export default function App() {
         
         {/* Top Mini navigation */}
         <nav className="top-nav-bar">
-          <a href="#about" className="active">Core Philosophy</a>
-          <a href="#lab">Interactive Lab</a>
-          <a href="#configurator">Project Scope</a>
-          <a href="#calculator">ROI Calculator</a>
-          <a href="#team">Stellar Team</a>
+          <a href="#about" className="active">Our Expertise</a>
+          <a href="#lab">Case Studies</a>
+          <a href="#configurator">Services</a>
+          <a href="#calculator">Team</a>
+          <a href="#team">Contact</a>
         </nav>
 
         {/* Primary Sticky Header */}
         <header className={`main-header ${scrolled ? 'scrolled' : ''}`}>
           <a href="#" className="logo-container">
-            <div className="logo-mark">A</div>
+            <div className="logo-mark">T</div>
             <div className="logo-meta">
-              <span className="logo-title">AETHER</span>
-              <span className="logo-sub">Interactive Labs</span>
+              <span className="logo-title">TECHFORGE</span>
+              <span className="logo-sub">Software Solutions</span>
             </div>
           </a>
 
           <nav className="primary-nav">
-            <a href="#webgl-3d" onClick={(e) => { e.preventDefault(); scrollToSection('webgl-3d'); }}>WebGL 3D</a>
-            <a href="#kinetic-motion" onClick={(e) => { e.preventDefault(); scrollToSection('kinetic-motion'); }}>Kinetic Motion</a>
-            <a href="#headless-next" onClick={(e) => { e.preventDefault(); scrollToSection('headless-next'); }}>Headless Engines</a>
-            <a href="#configurator" onClick={(e) => { e.preventDefault(); scrollToSection('configurator'); }}>Scope Architect</a>
-            <a href="#calculator" onClick={(e) => { e.preventDefault(); scrollToSection('calculator'); }}>Conversion ROI</a>
+            <a href="#webgl-3d" onClick={(e) => { e.preventDefault(); scrollToSection('webgl-3d'); }}>Frontend</a>
+            <a href="#kinetic-motion" onClick={(e) => { e.preventDefault(); scrollToSection('kinetic-motion'); }}>Backend</a>
+            <a href="#headless-next" onClick={(e) => { e.preventDefault(); scrollToSection('headless-next'); }}>DevOps</a>
+            <a href="#configurator" onClick={(e) => { e.preventDefault(); scrollToSection('configurator'); }}>Services</a>
+            <a href="#calculator" onClick={(e) => { e.preventDefault(); scrollToSection('calculator'); }}>About</a>
           </nav>
 
           <a href="#contact" className="contact-button">
-            Launch Project
+            Get in Touch
           </a>
         </header>
 
@@ -290,9 +290,9 @@ export default function App() {
           
           <div className="container" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div className="hero-body">
-              <span className="hero-subtitle">Cosmic Web Engineering</span>
+              <span className="hero-subtitle">Professional Software Development</span>
               <h1 className="hero-title">
-                We Engineer Cinematic Web Experiences That Orbit Beyond Standard Design
+                Enterprise-Grade Software Solutions Built for Modern Business
               </h1>
             </div>
 
@@ -323,7 +323,7 @@ export default function App() {
           {/* Bottom scroll indicators */}
           <div className="container" style={{ marginTop: '40px' }}>
             <div className="scroll-indicator-wrap">
-              <span className="scroll-text">Scroll to explore our engineering core</span>
+              <span className="scroll-text">Scroll to explore our technical capabilities</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div className="scroll-line-container">
                   <div className="scroll-line-fill" />
@@ -350,28 +350,8 @@ export default function App() {
 
         {/* Performance ROI / Speed Conversion Calculator */}
         <section id="calculator" className="interactive-section" style={{ backgroundColor: 'var(--bg-dark)', color: '#fff', borderTop: 'none' }}>
-          <div className="container" style={{ display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: '80px', alignItems: 'center' }}>
-            <div>
-              <span className="stack-category">User Retention</span>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '48px', fontWeight: 300, color: '#fff', marginBottom: '24px', lineHeight: 1.1 }}>
-                Designing For Minimal Cloud Carbon and High Conversion Retentions
-              </h2>
-              <p style={{ color: 'var(--text-light-muted)', fontSize: '15px', lineHeight: 1.6, marginBottom: '30px' }}>
-                Every 100ms delay in page load time cuts conversion rates by 7%. By building static, headless architectures cached at the edge, we drop bounce rates and maximize user lifetime value.
-              </p>
-              <div style={{ display: 'flex', gap: '30px' }}>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '28px', color: 'var(--accent-cyan)', fontWeight: 600, fontFamily: 'var(--font-heading)' }}>+220%</span>
-                  <span style={{ fontSize: '11px', color: 'var(--text-light-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Average Conversion Lift</span>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', borderLeft: '1px solid rgba(157, 78, 221, 0.2)', paddingLeft: '30px' }}>
-                  <span style={{ fontSize: '28px', color: 'var(--accent-cyan)', fontWeight: 600, fontFamily: 'var(--font-heading)' }}>100%</span>
-                  <span style={{ fontSize: '11px', color: 'var(--text-light-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Edge-Cached Distribution</span>
-                </div>
-              </div>
-            </div>
-            
-            <Calculator />
+          <div className="container">
+            <Portfolio />
           </div>
         </section>
 
@@ -380,41 +360,41 @@ export default function App() {
           <div className="container">
             <div className="footer-top">
               <div className="footer-brand">
-                <span className="footer-brand-title">AETHER INTERACTIVE</span>
+                <span className="footer-brand-title">TECHFORGE SOLUTIONS</span>
                 <p style={{ fontSize: '13px', maxWidth: '320px', lineHeight: 1.6 }}>
-                  Engineering high-performance, immersive, and cinematic web platforms for world-class brands.
+                  Building enterprise-grade software solutions with cutting-edge technology and world-class development practices.
                 </p>
               </div>
               
               <div className="footer-links-grid">
                 <div className="footer-column">
                   <span className="footer-column-title">Capabilities</span>
-                  <a href="#webgl-3d" onClick={(e) => { e.preventDefault(); scrollToSection('webgl-3d'); }}>WebGL & Three.js</a>
-                  <a href="#kinetic-motion" onClick={(e) => { e.preventDefault(); scrollToSection('kinetic-motion'); }}>GSAP Animation</a>
-                  <a href="#headless-next" onClick={(e) => { e.preventDefault(); scrollToSection('headless-next'); }}>Next.js Headless</a>
-                  <a href="#brand-strategy" onClick={(e) => { e.preventDefault(); scrollToSection('brand-strategy'); }}>UI/UX Design Systems</a>
+                  <a href="#webgl-3d" onClick={(e) => { e.preventDefault(); scrollToSection('webgl-3d'); }}>Frontend Development</a>
+                  <a href="#kinetic-motion" onClick={(e) => { e.preventDefault(); scrollToSection('kinetic-motion'); }}>Backend Services</a>
+                  <a href="#headless-next" onClick={(e) => { e.preventDefault(); scrollToSection('headless-next'); }}>Cloud & DevOps</a>
+                  <a href="#brand-strategy" onClick={(e) => { e.preventDefault(); scrollToSection('brand-strategy'); }}>Mobile Apps</a>
                 </div>
                 
                 <div className="footer-column">
-                  <span className="footer-column-title">Studio</span>
-                  <a href="#about">Philosophy</a>
-                  <a href="#works">Stellar Portfolio</a>
-                  <a href="#lab">Interactive Lab</a>
-                  <a href="#journal">Aether Journal</a>
+                  <span className="footer-column-title">Company</span>
+                  <a href="#about">About Us</a>
+                  <a href="#works">Portfolio</a>
+                  <a href="#lab">Insights</a>
+                  <a href="#journal">Blog</a>
                 </div>
                 
                 <div className="footer-column">
                   <span className="footer-column-title">Resources</span>
-                  <a href="#open-source">Open Source</a>
-                  <a href="#performance">Lighthouse Benchmarks</a>
-                  <a href="#templates">UI Presets</a>
-                  <a href="#contact">Contact Lab</a>
+                  <a href="#open-source">Documentation</a>
+                  <a href="#performance">Best Practices</a>
+                  <a href="#templates">Code Samples</a>
+                  <a href="#contact">Contact Us</a>
                 </div>
               </div>
             </div>
 
             <div className="footer-bottom">
-              <span>© {new Date().getFullYear()} Aether Interactive Labs. All rights reserved.</span>
+              <span>© {new Date().getFullYear()} TechForge Solutions. All rights reserved.</span>
               <div className="footer-bottom-links">
                 <a href="#privacy">Privacy Policy</a>
                 <a href="#terms">Terms of Service</a>
